@@ -1,0 +1,8 @@
+opencv-python
+numpy
+pytesseract
+ultralytics
+torch
+sqlite3
+customtkinter
+playsound

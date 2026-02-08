@@ -20,8 +20,9 @@ class PlateDetector:
 
             if 2.2 < aspect_ratio < 5.5 and w > 120 and h > 30:
                 plates.append((x, y, w, h))
-        print(plates)
+
         return plates
+
         
     
 
