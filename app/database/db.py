@@ -1,9 +1,12 @@
+import os
 import sqlite3
 from datetime import datetime
 
-DB_PATH = "data/parking.db"
+DB_PATH = os.getenv("PARKING_DB_PATH", os.path.join("data", "parking.db"))
 
 def connect():
+    # sqlite creates the file but not its folder, so make sure it exists.
+    os.makedirs(os.path.dirname(DB_PATH) or ".", exist_ok=True)
     return sqlite3.connect(DB_PATH)
 
 def init_db():
