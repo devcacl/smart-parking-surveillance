@@ -1,9 +1,15 @@
-import pytesseract
-import cv2
+import os
 import re
 
-# Ajusta si tu ruta es diferente
-pytesseract.pytesseract.tesseract_cmd = r"C:\Program Files\Tesseract-OCR\tesseract.exe"
+import cv2
+import pytesseract
+
+# Tesseract must be installed on the system. Set TESSERACT_CMD when the
+# binary is not on PATH (e.g. on Windows:
+# C:\Program Files\Tesseract-OCR\tesseract.exe).
+_tesseract_cmd = os.getenv("TESSERACT_CMD")
+if _tesseract_cmd:
+    pytesseract.pytesseract.tesseract_cmd = _tesseract_cmd
 
 class PlateOCR:
 
